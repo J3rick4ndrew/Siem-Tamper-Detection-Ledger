@@ -70,8 +70,15 @@ python src/anchor_tsa.py
 
 # 4. Run the 5-attack adversarial tamper-detection test suite
 python src/simulate_tamper.py
+
+
 ```
 
 ## Limitations & Future Work
 * Control-plane logs (`AzureActivity`) exhibited 81s–528s ingestion latency; production deployments should stream `AzureActivity` to an immutable Azure Storage Account (WORM policy) in parallel to prevent workspace deletion before ingestion.
 * Future work includes automated daily TSA anchoring via Azure Functions and offline X.509 certificate chain verification using OpenSSL.
+* 
+
+
+## 👤 Author
+**Jerick Andrew S**  
