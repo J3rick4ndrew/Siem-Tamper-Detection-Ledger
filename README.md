@@ -17,18 +17,28 @@ Adversaries with cloud control-plane access routinely blind SOC teams by deletin
 | :--- | :--- | :--- | :--- |
 | Delete Diagnostic Setting (`diag-kv-audit`) | `AzureActivity` | ~451s (write baseline) / Live Alert | **High-Severity Incident (T1562.008)** |
 | Modify Data Collection Rule Filter | `AzureActivity` | 115s | Detected via KQL |
-| Disable Sentinel Analytics Rule | `SentinelAudit` | 81s - 256s | Detected via KQL |
-| Shorten Workspace Retention (90d -> 30d) | `AzureActivity` | 497s - 528s | Detected via KQL |
+| Disable Sentinel Analytics Rule | `SentinelAudit` | 81s – 256s | Detected via KQL |
+| Shorten Workspace Retention (90d -> 30d) | `AzureActivity` | 497s – 528s | Detected via KQL |
 
 ### Cryptographic Integrity Evaluation
 * **Chained Records:** 40 telemetry events across 4 Sentinel tables (`SHA-256` hash chain + Merkle Root).
 * **External Anchor:** Verified 5,995-byte RFC 3161 `.tsr` token issued by DigiCert TSA.
 * **Tamper Evaluation:** **5 / 5 (100%)** simulated attacks caught:
-  1. Silent Field Edit (`PAYLOAD TAMPERED`)
-  2. Timestamp Backdating (`PAYLOAD TAMPERED`)
-  3. Selective Record Deletion (`SEQUENCE BREAK`)
-  4. Fake Record Insertion (`PAYLOAD TAMPERED`)
-  5. Full Downstream Chain Rewrite (`ANCHOR / CHAIN TIP MISMATCH`)
+  * Silent Field Edit (`PAYLOAD TAMPERED`)
+  * Timestamp Backdating (`PAYLOAD TAMPERED`)
+  * Selective Record Deletion (`SEQUENCE BREAK`)
+  * Fake Record Insertion (`PAYLOAD TAMPERED`)
+  * Full Downstream Chain Rewrite (`ANCHOR / CHAIN TIP MISMATCH`)
+
+## Repository Structure
+```text
+siem-tamper-detection-ledger/
+├── docs/screenshots/          # Sentinel incidents, KQL output, TSA & tamper-eval proofs
+├── kql/                       # Scheduled KQL detection & latency-anomaly queries
+├── ledger/                    # Anchor manifest, DigiCert RFC 3161 .tsr token & eval report
+├── src/                       # Zero-dependency Python ledger, TSA client & tamper test suite
+└── README.md
+```
 
 ## Evidence & Screenshots
 
