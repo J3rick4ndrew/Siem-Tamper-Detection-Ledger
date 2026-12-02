@@ -1,3 +1,11 @@
+![SIEM](https://img.shields.io/badge/SIEM-Microsoft_Sentinel-0078D4)
+![MITRE ATT&CK](https://img.shields.io/badge/MITRE_ATT%26CK-T1562.008-critical)
+![Detections](https://img.shields.io/badge/Detections-KQL-blue)
+![Ledger](https://img.shields.io/badge/Audit_Ledger-Python_%7C_SHA--256-informational)
+![Anchor](https://img.shields.io/badge/Anchor-RFC_3161_%7C_DigiCert_TSA-blueviolet)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+
 # Defending the Defenders: Microsoft Sentinel Tamper Detection & Tamper-Evident Audit Ledger
 
 End-to-end Cloud DFIR and Detection Engineering project addressing **MITRE ATT&CK T1562.008 (Impair Defenses: Disable or Modify Cloud Logs)**.
