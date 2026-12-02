@@ -1,0 +1,12 @@
+﻿// Detection C: Timestamp Backdating & Ingestion-Delay Anomaly Check
+union AzureActivity, SentinelAudit
+| where TimeGenerated > ago(4h)
+| extend IngestionTime = ingestion_time()
+| extend DelaySec = datetime_diff('second', IngestionTime, TimeGenerated)
+| extend AnomalyFlag = case(
+    DelaySec < -60, "FUTURE_TIMESTAMP_OR_SKEW",
+    DelaySec > 600, "EXCESSIVE_INGESTION_DELAY",
+    "NORMAL"
+)
+| project TimeGenerated, IngestionTime, DelaySec, AnomalyFlag, Type, OperationNameValue, OperationName
+| order by DelaySec desc

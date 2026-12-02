@@ -1,0 +1,10 @@
+{
+  "anchored_utc": "2026-12-01T18:34:37.672652+00:00",
+  "tsa_provider": "DigiCert TSA (http://timestamp.digicert.com)",
+  "manifest_file": "ledger\\anchor_manifest.json",
+  "manifest_sha256": "abf5dccce980db130951f913a1a79c27510edb9350110954d4a3e97eb299e82e",
+  "tsq_file": "ledger\\anchor_manifest.tsq",
+  "tsr_file": "ledger\\anchor_manifest.tsr",
+  "tsr_size_bytes": 5995,
+  "digest_verified_in_token": true
+}

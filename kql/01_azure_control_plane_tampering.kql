@@ -1,0 +1,13 @@
+﻿// Detection A: Azure Control-Plane Log Tampering (MITRE T1562.008)
+AzureActivity
+| where TimeGenerated > ago(4h)
+| where OperationNameValue has_any (
+    "diagnosticSettings/delete",
+    "dataCollectionRules/write",
+    "dataCollectionRules/delete",
+    "workspaces/write"
+)
+| where ActivityStatusValue in ("Success", "Succeeded")
+| extend IngestionDelaySec = datetime_diff('second', ingestion_time(), TimeGenerated)
+| project TimeGenerated, IngestionTime = ingestion_time(), IngestionDelaySec, Caller, CallerIpAddress, OperationNameValue, ResourceGroup, _ResourceId
+| order by TimeGenerated desc

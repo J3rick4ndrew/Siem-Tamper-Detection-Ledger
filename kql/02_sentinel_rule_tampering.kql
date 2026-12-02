@@ -1,0 +1,9 @@
+﻿// Detection B: Microsoft Sentinel Analytics Rule Tampering
+SentinelAudit
+| where TimeGenerated > ago(4h)
+| where OperationName has "alertRules"
+| extend Props = parse_json(ExtendedProperties)
+| extend RuleEnabled = tostring(Props.Enabled)
+| extend IngestionDelaySec = datetime_diff('second', ingestion_time(), TimeGenerated)
+| project TimeGenerated, IngestionTime = ingestion_time(), IngestionDelaySec, OperationName, Description, RuleEnabled, ExtendedProperties
+| order by TimeGenerated desc

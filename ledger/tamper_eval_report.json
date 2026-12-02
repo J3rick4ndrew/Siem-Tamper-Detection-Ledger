@@ -1,0 +1,31 @@
+{
+  "caught": 5,
+  "total": 5,
+  "results": [
+    {
+      "attack": "1. Silent Field Edit",
+      "status": "CAUGHT",
+      "first_detection": "[!] [Block 2 | azure_activity_raw.csv] PAYLOAD TAMPERED: stored hash 03483a6916bc... != recomputed 93b406afa85c..."
+    },
+    {
+      "attack": "2. Timestamp Backdating",
+      "status": "CAUGHT",
+      "first_detection": "[!] [Block 5 | azure_activity_raw.csv] PAYLOAD TAMPERED: stored hash c01799f91532... != recomputed 113b85394df2..."
+    },
+    {
+      "attack": "3. Record Deletion",
+      "status": "CAUGHT",
+      "first_detection": "[!] [Block 3] SEQUENCE BREAK: expected index 3, found 4 (possible deletion/insertion)"
+    },
+    {
+      "attack": "4. Record Insertion",
+      "status": "CAUGHT",
+      "first_detection": "[!] [Block 4 | azure_activity_raw.csv] PAYLOAD TAMPERED: stored hash 840654094c7d... != recomputed 4ce32153c0ac..."
+    },
+    {
+      "attack": "5. Full Chain Rewrite",
+      "status": "CAUGHT",
+      "first_detection": "[!] [ANCHOR] CHAIN TIP MISMATCH: expected 38606efceb18..., found 7b23569fd781..."
+    }
+  ]
+}

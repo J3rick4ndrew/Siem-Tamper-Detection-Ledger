@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-12-01T18:27:34.995182+00:00",
+  "total_records": 40,
+  "genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "chain_tip_hash": "38606efceb18b2d730994479d9bddbec350b047d6376767b3153d9bcfd900f7f",
+  "merkle_root": "0683fa75a6eb14e4a12e5a519a5d3a42e6fc83f91f4dfe2869af41c2f8202c14",
+  "ledger_file_sha256": "b759fb0a188857723b713002c27fa748cfda40213ee4ac33fb24a265e5249831",
+  "sources": {
+    "azure_activity_raw.csv": 20,
+    "security_alerts_raw.csv": 13,
+    "sentinel_audit_raw.csv": 3,
+    "sentinel_health_raw.csv": 4
+  }
+}
